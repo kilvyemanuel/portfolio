@@ -2,6 +2,8 @@
 
 Aplicação web desenvolvida para apresentar minha trajetória, formação acadêmica, stack de tecnologias e principais projetos de desenvolvimento de software.
 
+🔗 **Acesse online:** [kilvyemanuel.github.io/portfolio](https://kilvyemanuel.github.io/portfolio/)
+
 ---
 
 ## 🛠️ Tecnologias Utilizadas
