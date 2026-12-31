@@ -18,6 +18,13 @@ export const portfolio = {
 
 export const projects = [
   {
+    slug: "portfolio",
+    title: "Portfólio Pessoal",
+    description:
+      "Aplicação web responsiva desenvolvida para apresentar minha trajetória, formação acadêmica, stack de tecnologias e principais projetos.",
+    technologies: ["React", "TypeScript", "TanStack Start", "Tailwind CSS"],
+  },
+  {
     slug: "api-biblioteca",
     title: "API Biblioteca",
     description:
