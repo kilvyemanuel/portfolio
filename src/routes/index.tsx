@@ -43,6 +43,39 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+const projectVisuals: Record<string, { icon: typeof Code2; label: string; code: string }> = {
+  "api-biblioteca": {
+    icon: BookOpen,
+    label: "BACKEND / REST API",
+    code: "GET /api/livros → 200 OK",
+  },
+  "crud-engdados-mongodb": {
+    icon: Database,
+    label: "DADOS / CRUD",
+    code: "db.collection.find()",
+  },
+  "crud-medicamentos": {
+    icon: Pill,
+    label: "WEB / JAVASCRIPT",
+    code: "const cuidado = true;",
+  },
+  allstocker: {
+    icon: Boxes,
+    label: "JAVA / PROJETO",
+    code: "public class Projeto { }",
+  },
+  condominio: {
+    icon: GraduationCap,
+    label: "JAVA / PROJETO",
+    code: "public class Projeto { }",
+  },
+  portfolio: {
+    icon: Code2,
+    label: "FRONTEND / WEB",
+    code: "<KilvyEmanuel />",
+  },
+};
+
 function Index() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [ready, setReady] = useState(false);
@@ -327,7 +360,13 @@ function Index() {
           </div>
           <div className="project-grid">
             {projects.map((project, index) => {
-              const Icon = [BookOpen, Database, Pill, Boxes, GraduationCap][index] ?? Code2;
+              const visual = projectVisuals[project.slug] ?? {
+                icon: Code2,
+                label: "PROJETO",
+                code: `// ${project.slug}`,
+              };
+              const Icon = visual.icon;
+
               return (
                 <article className={`project-card project-${index}`} key={project.slug}>
                   <a
@@ -337,29 +376,13 @@ function Index() {
                     rel="noreferrer"
                     aria-label={`Abrir ${project.title} no GitHub`}
                   >
-                    <span className="project-art-label">
-                      {index === 0
-                        ? "BACKEND / REST API"
-                        : index === 1
-                          ? "DADOS / CRUD"
-                          : index === 2
-                            ? "WEB / JAVASCRIPT"
-                            : "JAVA / PROJETO"}
-                    </span>
+                    <span className="project-art-label">{visual.label}</span>
                     <div className="project-art-center">
                       <div className="project-icon">
                         <Icon size={34} strokeWidth={1.4} />
                       </div>
                       <span>{project.slug}</span>
-                      <div className="art-code-caption">
-                        {index === 0
-                          ? "GET /api/livros → 200 OK"
-                          : index === 1
-                            ? "db.collection.find()"
-                            : index === 2
-                              ? "const cuidado = true;"
-                              : "public class Projeto { }"}
-                      </div>
+                      <div className="art-code-caption">{visual.code}</div>
                     </div>
                     <span className="project-art-open">
                       <ArrowUpRight size={18} />
